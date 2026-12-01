@@ -6,7 +6,7 @@ of graphs in the plane and on the sphere without the Jordan curve theorem, confo
 illumination.
 
 **If you use one of these libraries, please cite this repository:** Jon Radoff, *Following the Light* (2026),
-<https://github.com/metavert-io/following-the-light>. The BibTeX entry is in the [Citation section of the main README](../README.md#citation), and
+[doi:10.5281/zenodo.24730791](https://doi.org/10.5281/zenodo.24730791). The BibTeX entry is in the [Citation section of the main README](../README.md#citation), and
 [CITATION.cff](../CITATION.cff) has the same data.
 
 ## The libraries
