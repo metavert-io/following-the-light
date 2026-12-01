@@ -2,7 +2,7 @@
 
 Eight problems about rays, light, projections and sampling, taken from MathOverflow and listed as open on [Left to Solve](https://lefttosolve.com), were answered with Lean 4 proofs that the Lean kernel accepts using only the standard axioms, and the proofs were merged into Left to Solve on 1 December 2026. This repository holds those eight formal statements and proofs byte for byte, the Lean toolkits built for them, a Lake project and CI that rebuild everything and audit the axioms, and a technical write-up of each result.
 
-https://github.com/user-attachments/assets/9f9b5d54-7582-4e7e-bca9-22e773732bd3
+https://github.com/user-attachments/assets/db6c5327-5077-4c4f-8bf1-d1763ae6ea93
 
 [Watch the video (media/following-the-light.mp4, 2 min)](media/following-the-light.mp4)
 
