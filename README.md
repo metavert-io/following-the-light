@@ -6,6 +6,7 @@ https://github.com/user-attachments/assets/9f9b5d54-7582-4e7e-bca9-22e773732bd3
 
 [Watch the video (media/following-the-light.mp4, 2 min)](media/following-the-light.mp4)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24730791.svg)](https://doi.org/10.5281/zenodo.24730791)
 [![build](https://github.com/metavert-io/following-the-light/actions/workflows/build.yml/badge.svg)](https://github.com/metavert-io/following-the-light/actions/workflows/build.yml)
 [![Code: MIT](https://img.shields.io/badge/code%20and%20Lean-MIT-blue.svg)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey.svg)](LICENSE-docs.md)
@@ -264,6 +265,7 @@ If you use these proofs or toolkits, please cite this repository (also in [CITAT
   month     = dec,
   version   = {1.0.0},
   publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24730791},
   url       = {https://github.com/metavert-io/following-the-light}
 }
 ```

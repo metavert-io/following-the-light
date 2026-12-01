@@ -1,7 +1,7 @@
 /-
 Part of Following the Light (https://github.com/metavert-io/following-the-light).
 MIT License © 2026 Metavert LLC.
-If you use this library, please cite: Jon Radoff, Following the Light (2026), https://github.com/metavert-io/following-the-light.
+If you use this library, please cite: Jon Radoff, Following the Light (2026), https://doi.org/10.5281/zenodo.24730791.
 -/
 import Mathlib
 
