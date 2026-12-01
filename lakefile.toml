@@ -1,0 +1,65 @@
+# Following the Light: machine-checked proofs of eight ray-tracing and 3D geometry problems.
+#
+# Toolchain and Mathlib are those Left to Solve checks proofs against: Lean v4.33.1 and Mathlib
+# v4.33.1 (commit 0df444a360eaa60ab8c11dca51a86af692955474), the pin of google-deepmind/formal-conjectures
+# at commit 9097e2f90e66d2f6244209cb1c07f7120d17ec53. lake-manifest.json locks every dependency.
+
+name = "following_the_light"
+keywords = ["math", "geometry", "ray tracing", "lean4", "mathlib"]
+defaultTargets = ["OMAStatements", "OMAReductions", "Proofs", "Toolkits"]
+
+# Lean's own defaults, written out. Left to Solve compiles a proof with `lake env lean`, which uses
+# them, and builds its statement and reduction libraries with the same two options.
+[leanOptions]
+autoImplicit = true
+relaxedAutoImplicit = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+# Formal statements, with the module names the proofs import. Left to Solve's checker copies
+# statements/<id>.lean to OMAStatements/S_<id>.lean (every character other than a letter or a digit
+# becomes `_`); the files here are byte-identical to the merged ones.
+[[lean_lib]]
+name = "OMAStatements"
+globs = ["OMAStatements.+"]
+
+# The reduction of the illumination conjecture (appendix), copied the same way.
+[[lean_lib]]
+name = "OMAReductions"
+globs = ["OMAReductions.+"]
+
+# The merged proofs, byte-identical to proofs/<id>.lean upstream (file names use `_` for `-` and `.`).
+[[lean_lib]]
+name = "Proofs"
+srcDir = "proofs"
+roots = [
+  "mo_76832",
+  "mo_171439",
+  "mo_350565",
+  "mo_89807",
+  "mo_500956",
+  "mo_35017",
+  "mo_309912",
+  "mo_332167",
+  "wpc_illumination_conjecture_R1_H1"
+]
+
+# Reusable toolkits (each imports Mathlib only). The proofs do not import them: Left to Solve accepts
+# one self-contained file per problem, so the code a proof needs is copied into it.
+[[lean_lib]]
+name = "Toolkits"
+srcDir = "toolkits"
+roots = [
+  "Rays",
+  "RigidMotions",
+  "PlanarGraphs",
+  "SphereGeometry",
+  "Refraction",
+  "ConfocalQuadrics",
+  "Discrepancy",
+  "Halton",
+  "Illumination"
+]

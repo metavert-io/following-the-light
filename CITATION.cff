@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use these proofs or the toolkits in this repository, please cite it as below."
+type: software
+title: "Following the Light: machine-checked proofs of eight ray-tracing and 3D geometry problems"
+version: 1.0.0
+date-released: 2026-12-01
+license: MIT
+repository-code: "https://github.com/metavert-io/following-the-light"
+authors:
+  - family-names: Radoff
+    given-names: Jon
+abstract: >-
+  Lean 4 proofs, accepted by the Lean kernel with only the standard axioms, of eight problems about rays,
+  light, projections and sampling from MathOverflow, listed as open on Left to Solve and merged there on
+  1 December 2026: voxel traversal lines, light inside a polyhedron, solid angle and surface measure,
+  minimum solid angles of simplices, Snell's law on refined step media, confocal caustics, perpendicular
+  projections of a simplex, and rectangle discrepancy; with a machine-checked proof of Levi's planar
+  theorem as the first step of the illumination conjecture. Includes reusable Lean toolkits for ray
+  casting, refraction, plane and spherical drawings, confocal quadrics, discrepancy and illumination.
+keywords:
+  - ray casting
+  - ray tracing
+  - refraction
+  - spherical geometry
+  - confocal quadrics
+  - discrepancy
+  - quasi-Monte Carlo
+  - illumination
+  - digital geometry
+  - formal verification
+  - Lean 4
+  - Mathlib
