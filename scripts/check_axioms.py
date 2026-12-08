@@ -55,6 +55,18 @@ TARGETS = [
     ("SolidAngle", "SolidAngle.Simplex.minSolidAngle_bounds", None),
     ("SolidAngle", "SolidAngle.Simplex.lower_order_attained", None),
     ("SolidAngle", "SolidAngle.Simplex.upper_order_attained", None),
+    # Partial result for mo-389307 (the 3-cube needs five chord maps). No guard: the statement's `main`
+    # is not proved, and these files copy its definitions instead of importing it.
+    ("CubeTheorem", "CubeChord.honest_dirs5", None),
+    ("CubeTheorem", "CubeChord.no_closed_chain_dirs5", None),
+    ("CubeTheorem", "CubeChord.cube_five", None),
+    ("CubeTheorem", "CubeChord.cube_main_honest", None),
+    ("CubeTheorem", "CubeChord.cube_main", None),
+    ("CubeTheorem", "CubeChord.cube_le_three", None),
+    ("CubeTheorem", "CubeChord.cube_not_three", None),
+    ("CubeTheorem", "CubeChord.admissible_iff_ne_zero", None),
+    ("XRayBound", "CubeChord.alone_of_not_xrayed", None),
+    ("XRayBound", "CubeChord.xrayed_of_no_closed_chain", None),
 ]
 
 

@@ -5,13 +5,21 @@ Code and Lean files: Copyright (c) 2026 Metavert LLC, MIT License (LICENSE).
 Documentation: Copyright (c) 2026 Jon Radoff, CC BY 4.0 (LICENSE-docs.md).
 Video (media/), including its music: Copyright (c) 2026 Jon Radoff, all rights reserved.
 
-Third-party file
+Third-party code
 ----------------
 OMAStatements/S_wpc_illumination_conjecture.lean is the Left to Solve statement
 statements/wpc-illumination-conjecture.lean from https://github.com/lefttosolve2/open-math-agents,
 included unchanged (only its path differs) so that the reduction in OMAReductions/ builds. It was
 written by another Left to Solve contributor, credited in the file, and is licensed under the
-Apache License, Version 2.0 (LICENSES/Apache-2.0.txt). The NOTICE of that repository reads:
+Apache License, Version 2.0 (LICENSES/Apache-2.0.txt).
+
+partial/CubeTheorem.lean contains the definitions E, Admissible and Theta, and partial/XRayBound.lean
+the definitions E and Theta, of the Left to Solve statement statements/mo-389307.lean from the same
+repository, copied verbatim with their docstrings. That statement was written by another Left to
+Solve contributor, credited in both files, and is licensed under the Apache License, Version 2.0
+(LICENSES/Apache-2.0.txt). The rest of these two files was written for this work.
+
+The NOTICE of that repository reads:
 
     Left to Solve (https://lefttosolve.com)
     Copyright 2026 Guillaume Baud and the Left to Solve contributors.

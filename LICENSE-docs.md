@@ -19,5 +19,5 @@ To view a copy of this license, visit <https://creativecommons.org/licenses/by/4
 When you reuse this material, credit it as, for example: "Jon Radoff, *Following the Light* (2026), CC BY 4.0",
 with a link to <https://github.com/metavert-io/following-the-light> and an indication of any changes you made.
 
-Code and Lean files are licensed separately: see `LICENSE` (MIT) and `NOTICE` for the one file under the Apache
-License 2.0.
+Code and Lean files are licensed separately: see `LICENSE` (MIT) and `NOTICE` for the third-party code under the
+Apache License 2.0.
