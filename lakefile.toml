@@ -6,7 +6,7 @@
 
 name = "following_the_light"
 keywords = ["math", "geometry", "ray tracing", "lean4", "mathlib"]
-defaultTargets = ["OMAStatements", "OMAReductions", "Proofs", "Toolkits"]
+defaultTargets = ["OMAStatements", "OMAReductions", "Proofs", "Toolkits", "PartialResults"]
 
 # Lean's own defaults, written out. Left to Solve compiles a proof with `lake env lean`, which uses
 # them, and builds its statement and reduction libraries with the same two options.
@@ -63,4 +63,14 @@ roots = [
   "Halton",
   "Illumination",
   "SolidAngle"
+]
+
+# Partial results: Lean files for problems that stay open (docs/mo-389307.md). Each imports Mathlib only
+# and copies the definitions it needs from the Left to Solve statement, so do not import the two together.
+[[lean_lib]]
+name = "PartialResults"
+srcDir = "partial"
+roots = [
+  "CubeTheorem",
+  "XRayBound"
 ]

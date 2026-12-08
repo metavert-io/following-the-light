@@ -20,7 +20,10 @@ abstract: >-
   casting, refraction, plane and spherical drawings, confocal quadrics, discrepancy and illumination,
   and, since version 1.1.0, for solid angles: lunes, Girard's theorem, the Van Oosterom-Strackee formula
   for the solid angle of a triangle, and sharp bounds for the vertex solid angles of a simplex in every
-  dimension.
+  dimension. Version 1.1.0 also adds a partial answer to MathOverflow 389307, which stays open in
+  general: for the cube [-1,1]^3 the least number of chord maps in a fixed-point-free composition is
+  five, with Lean proofs that five suffice and that three or fewer do not, and a proof on paper that
+  four do not.
 keywords:
   - ray casting
   - ray tracing
@@ -33,6 +36,9 @@ keywords:
   - solid angle
   - Girard's theorem
   - digital geometry
+  - billiards
+  - chord maps
+  - X-ray number
   - formal verification
   - Lean 4
   - Mathlib
