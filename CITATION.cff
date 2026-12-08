@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use these proofs or the toolkits in this repository, please cite it as below."
 type: software
 title: "Following the Light: machine-checked proofs of eight ray-tracing and 3D geometry problems"
-version: 1.0.0
-date-released: 2026-12-01
+version: 1.1.0
+date-released: 2026-12-08
 doi: 10.5281/zenodo.24730791
 license: MIT
 repository-code: "https://github.com/metavert-io/following-the-light"
@@ -17,7 +17,10 @@ abstract: >-
   minimum solid angles of simplices, Snell's law on refined step media, confocal caustics, perpendicular
   projections of a simplex, and rectangle discrepancy; with a machine-checked proof of Levi's planar
   theorem as the first step of the illumination conjecture. Includes reusable Lean toolkits for ray
-  casting, refraction, plane and spherical drawings, confocal quadrics, discrepancy and illumination.
+  casting, refraction, plane and spherical drawings, confocal quadrics, discrepancy and illumination,
+  and, since version 1.1.0, for solid angles: lunes, Girard's theorem, the Van Oosterom-Strackee formula
+  for the solid angle of a triangle, and sharp bounds for the vertex solid angles of a simplex in every
+  dimension.
 keywords:
   - ray casting
   - ray tracing
@@ -27,6 +30,8 @@ keywords:
   - discrepancy
   - quasi-Monte Carlo
   - illumination
+  - solid angle
+  - Girard's theorem
   - digital geometry
   - formal verification
   - Lean 4

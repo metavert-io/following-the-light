@@ -2,8 +2,8 @@
 
 Reusable Lean 4 libraries built for the proofs in this repository. Each file imports only `Mathlib`, compiles on
 its own, and contains no `sorry`. They cover ground Mathlib does not (yet): first hits of rays, refraction, drawings
-of graphs in the plane and on the sphere without the Jordan curve theorem, confocal quadrics, discrepancy and
-illumination.
+of graphs in the plane and on the sphere without the Jordan curve theorem, confocal quadrics, discrepancy,
+illumination, and solid angles of triangles and of simplex vertices.
 
 **If you use one of these libraries, please cite this repository:** Jon Radoff, *Following the Light* (2026),
 [doi:10.5281/zenodo.24730791](https://doi.org/10.5281/zenodo.24730791). The BibTeX entry is in the [Citation section of the main README](../README.md#citation), and
@@ -22,6 +22,7 @@ illumination.
 | [Discrepancy.lean](Discrepancy.lean) | 1,126 | `Discrepancy` | `gsum_D_f`, `comb_bound`, `exists_big_D`, `schmidt_anchored` (Schmidt's lower bound) | mo-332167, lower bound |
 | [Halton.lean](Halton.lean) | 954 | `Halton` | `floor_radInv_eq_iff`, `card_elementary_box`, `box_error`, `halton_discrepancy` (Halton's theorem) | mo-332167, upper bound |
 | [Illumination.lean](Illumination.lean) | 1,104 | `Illumination` | `coveredBy_of_illuminates`, `parallelepiped_coveredBy`, `normal_arc`, `exists_normal_of_not_illuminates`, `levi`, `levi_full` | the illumination appendix |
+| [SolidAngle.lean](SolidAngle.lean) | 3,417 | `SolidAngle`, `SolidAngle.Simplex` | `toSphere_isometry_invariant`, `toSphere_lune`, `girard` (Girard's theorem), `van_oosterom_strackee`, `octant_triangle`, `toSphere_cap_ge`, `toSphere_slab_le`, `minSolidAngle_bounds`, `lower_exponent_sharp`, `upper_exponent_sharp`, `lower_order_attained`, `upper_order_attained` | mo-89807 (the bounds); added in 1.1.0 |
 
 Each file starts with a module docstring that lists what it proves and how. Some highlights:
 
@@ -41,6 +42,12 @@ Each file starts with a module docstring that lists what it proves and how. Some
   Halton's upper bound for Halton and Hammersley point sets.
 - **Illumination.** Illumination by directions gives a cover by smaller homothets in any dimension; parallelepipeds;
   Levi's planar theorem.
+- **SolidAngle** (added in 1.1.0). Solid angles with Mathlib's sphere measure. Part A, in `ℝ³`: lunes measure
+  `2(π − angle)` (Archimedes' computation and a rotation); Girard's theorem for spherical triangles, by counting lunes;
+  and the Van Oosterom–Strackee formula `Ω = 2 arg(D + i |det(a, b, c)|)` for the solid angle of a triangle. Part B,
+  in every dimension `d ≥ 2`: the minimum vertex solid angle of a `d`-simplex against `ρ = r/R`,
+  `c_d ρ^(d−1) ≤ σ_min ≤ d² 2^(d−1) √ρ`, with spherical caps and bands as tools, and the sharpness of both exponents
+  (corner pyramids).
 
 ## Using them
 
@@ -61,7 +68,7 @@ other Mathlib versions may need small fixes. Two ways to use one:
 
    Your project then has to use the same Lean and Mathlib versions as this one.
 
-`lake build Toolkits` builds all nine. The CI of this repository builds them and checks that a headline theorem of
+`lake build Toolkits` builds all ten. The CI of this repository builds them and checks that a headline theorem of
 each depends only on `propext`, `Classical.choice` and `Quot.sound` ([scripts/check_axioms.py](../scripts/check_axioms.py)).
 
 A few helper namespaces are named `CodexW…`: they hold lemmas that worker agents added while filling a proof

@@ -18,7 +18,7 @@ https://github.com/user-attachments/assets/db6c5327-5077-4c4f-8bf1-d1763ae6ea93
 | I | [mo-76832](https://mathoverflow.net/questions/76832) | Is there a 3D digital line that is minimally 6-connected, projects to 2D digital lines and is lattice-convex? | Yes, for every line of every admissible direction, through lattice points included | 1,275 | none (self-contained) |
 | II | [mo-171439](https://mathoverflow.net/questions/171439) | Does a light inside a polyhedron always see part of four faces (Q1) and of six edges (Q2)? | Yes to both: four faces in positive area, six edges in positive length | 10,256 | [Rays](toolkits/Rays.lean), [SphereGeometry](toolkits/SphereGeometry.lean); [PlanarGraphs](toolkits/PlanarGraphs.lean), [RigidMotions](toolkits/RigidMotions.lean) built alongside |
 | III | [mo-350565](https://mathoverflow.net/questions/350565) | What is the rigorous form of the rendering rule dω = \|cos θ\| dA / r²? | It holds for every Borel piece once each direction is counted with multiplicity; without multiplicity exactly where no point hides another | 885 | none (self-contained) |
-| IV | [mo-89807](https://mathoverflow.net/questions/89807) | How do the minimum solid angle and the aspect ratio ρ = r/R of a d-simplex control each other? | c_d ρ^(d−1) ≤ σ_min ≤ d² 2^(d−1) √ρ in every dimension d ≥ 2 | 918 | a spherical-cap bound copied into the proof |
+| IV | [mo-89807](https://mathoverflow.net/questions/89807) | How do the minimum solid angle and the aspect ratio ρ = r/R of a d-simplex control each other? | c_d ρ^(d−1) ≤ σ_min ≤ d² 2^(d−1) √ρ in every dimension d ≥ 2 | 918 | a spherical-cap bound copied into the proof; the same bounds, with their sharpness, in [SolidAngle](toolkits/SolidAngle.lean) |
 | V | [mo-500956](https://mathoverflow.net/questions/500956) | Does Snell's law on finer and finer step media give the ray equation in the limit? | No (disproof): mesh-aligned Snell rays can converge to a line that is not a ray | 802 | [Refraction](toolkits/Refraction.lean) built alongside |
 | VI | [mo-35017](https://mathoverflow.net/questions/35017) | Why do Jacobi's equations describe the lines tangent to confocal caustics? | They characterize them exactly, in both directions, in every dimension | 1,388 | [ConfocalQuadrics](toolkits/ConfocalQuadrics.lean) |
 | VII | [mo-309912](https://mathoverflow.net/questions/309912) | Can two perpendicular shadows of a regular simplex show the same vertices and edges? | Yes: a regular 9-simplex and two orthogonal 4-dimensional subspaces | 455 | none (self-contained) |
@@ -96,7 +96,9 @@ Every statement file defines a namespace `OMA.S_<id>` whose theorem `main` state
 
 **Lean structure.** Cap bound `toSphere_cap_ge` ([L180](proofs/mo_89807.lean#L180)); lower bound `solidAngle_ge_of_ball`, `solidAngle_ge` ([L270](proofs/mo_89807.lean#L270), [L354](proofs/mo_89807.lean#L354)); simplex coordinates `exists_affine_coords`, `signedInfDist_eq` ([L421](proofs/mo_89807.lean#L421)–[L432](proofs/mo_89807.lean#L432)); `exists_far_vertex` ([L515](proofs/mo_89807.lean#L515)), `cone_slab` ([L634](proofs/mo_89807.lean#L634)), `toSphere_slab_le` ([L749](proofs/mo_89807.lean#L749)), `minSolidAngle_le` ([L843](proofs/mo_89807.lean#L843)).
 
-**Toolkits.** The spherical-cap lower bound (lines 15–215 of the proof) is copied from our SphereCaps library, which is not part of this release.
+**Toolkits.** The spherical-cap lower bound (lines 15–215 of the proof) is copied from our SphereCaps library, which is not released. Part B of [SolidAngle](toolkits/SolidAngle.lean) (namespace `SolidAngle.Simplex`, added in 1.1.0) contains the same cap bound (`toSphere_cap_ge`) and develops the same two bounds as a library.
+
+**Sharpness (added in 1.1.0, not part of the merged statement).** In every dimension `d ≥ 2` neither exponent can be improved, for any real exponent, and both orders are attained along simplices with `ρ → 0`: tall corner pyramids for `ρ^(d−1)` and flat ones for `√ρ` (`lower_exponent_sharp`, `upper_exponent_sharp`, `lower_order_attained`, `upper_order_attained` in [SolidAngle](toolkits/SolidAngle.lean)). So not even a factor such as `|log ρ|` can be gained.
 
 **Prior work and credit.** Known for d = 3 (Liu–Joe 1994). The MathOverflow answer sketches `c_d ρ^(d−1) ≤ σ_min ≤ C_d √ρ` for all `d`; its upper-bound step needs repair, which the farthest-vertex slab argument above provides, and that argument appears new as written. M. W. Licht, "On solid angles and simplex shape measures" ([arXiv:2610.05883](https://arxiv.org/abs/2610.05883), 2026), proves an all-dimension comparison of the minimum solid angle with the fullness `V/δ^n`, with optimal exponents; chaining his inequalities does not give the bounds in `r/R` stated here. Full write-up: [docs/mo-89807.md](docs/mo-89807.md).
 
@@ -166,7 +168,7 @@ Every statement file defines a namespace `OMA.S_<id>` whose theorem `main` state
 
 ## Toolkits
 
-The libraries in [toolkits/](toolkits/) are reusable: each imports only Mathlib, compiles on its own, and contains no `sorry`. They cover ground Mathlib does not (yet), from first hits of rays to Schmidt's discrepancy bound. **If you use one, please cite this repository**, with the BibTeX in [Citation](#citation); [toolkits/README.md](toolkits/README.md) has more detail.
+The libraries in [toolkits/](toolkits/) are reusable: each imports only Mathlib, compiles on its own, and contains no `sorry`. They cover ground Mathlib does not (yet), from first hits of rays to Schmidt's discrepancy bound and Girard's theorem. **If you use one, please cite this repository**, with the BibTeX in [Citation](#citation); [toolkits/README.md](toolkits/README.md) has more detail.
 
 | Library | Lines | What it provides | Used by |
 |---|---:|---|---|
@@ -179,8 +181,18 @@ The libraries in [toolkits/](toolkits/) are reusable: each imports only Mathlib,
 | [Discrepancy](toolkits/Discrepancy.lean) | 1,126 | Schmidt's lower bound in the unit square by Halász's Riesz product on a dyadic grid, with finite sums only (`schmidt_anchored`); Haar block sums; the powerset estimate `comb_bound` | VIII (lower bound) |
 | [Halton](toolkits/Halton.lean) | 954 | Radical inverse; `b`-adic boxes and residue classes; the Chinese remainder theorem in residue form; Halton's discrepancy theorem (`halton_discrepancy`) | VIII (upper bound, copied into the proof) |
 | [Illumination](toolkits/Illumination.lean) | 1,104 | Illumination by directions gives a cover by smaller homothets (any dimension); parallelepipeds need exactly `2ⁿ`; outer normal angles, normal arcs and gap angles in the plane; Levi's theorem (`levi`, `levi_full`) | appendix |
+| [SolidAngle](toolkits/SolidAngle.lean) | 3,417 | Solid angles with Mathlib's sphere measure: rotation invariance; lunes (`2(π − angle)`); Girard's theorem (`girard`); the Van Oosterom–Strackee formula for the solid angle of a triangle (`van_oosterom_strackee`); the minimum vertex solid angle of a `d`-simplex against `r/R`, both bounds (`minSolidAngle_bounds`) and the sharpness of both exponents | IV (the bounds, copied into the proof); added in 1.1.0 |
 
-15,383 lines in all, each file including a five-line citation header. The video's count (eight libraries, 14,466 lines) covers the libraries as they were built during the work, including SphereCaps, which is not part of this release; this release adds Halton and Illumination. Left to Solve accepts one self-contained file per problem, so a proof never imports a toolkit: the code it needs is copied in. The toolkits were compiled with the same Lean and Mathlib as the proofs; here CI builds them and checks the axioms of a headline theorem of each. A few helper namespaces in the toolkits and proofs are named `CodexW…`: they hold lemmas that worker agents added while filling a skeleton.
+18,800 lines in all, each file including a five-line citation header. The video's count (eight libraries, 14,466 lines) covers the libraries as they were built during the work, including SphereCaps, which is not released as a library (SolidAngle carries its cap bounds); release 1.0.0 added Halton and Illumination, and 1.1.0 adds SolidAngle. Left to Solve accepts one self-contained file per problem, so a proof never imports a toolkit: the code it needs is copied in. The toolkits were compiled with the same Lean and Mathlib as the proofs; here CI builds them and checks the axioms of a headline theorem of each. A few helper namespaces in the toolkits and proofs are named `CodexW…`: they hold lemmas that worker agents added while filling a skeleton.
+
+### Added in 1.1.0: solid angles
+
+[SolidAngle](toolkits/SolidAngle.lean) measures solid angles with Mathlib's surface measure on the unit sphere (`volume.toSphere`, total mass 4π in `ℝ³`).
+
+- **Lunes.** The lune between the half-spaces `⟨x, m⟩ ≥ 0` and `⟨x, m′⟩ ≥ 0` has measure `2(π − ∠(m, m′))` (`toSphere_lune`): Archimedes' computation for a standard lune, moved into place by a rotation (`toSphere_isometry_invariant`, in any dimension).
+- **Girard's theorem.** The spherical triangle cut out by three half-spaces with normals `p, q, r`, `det(p, q, r) ≠ 0`, has area `2π − (∠(q, r) + ∠(r, p) + ∠(p, q))`, which is the sum of its angles minus π (`girard`); the proof counts lunes. This is the first proof of Girard's theorem in Lean that we found; HOL Light's Multivariate library has it in volume form (`VOLUME_SOLID_TRIANGLE`).
+- **The solid angle of a triangle.** For linearly independent `a, b, c`, the triangle with vertices `a, b, c` subtends `Ω = 2 arg(D + i |det(a, b, c)|)` from the origin, with `D = |a||b||c| + ⟨a, b⟩|c| + ⟨a, c⟩|b| + ⟨b, c⟩|a|`, so `tan(Ω/2) = |det(a, b, c)| / D` when `D > 0` (`van_oosterom_strackee`, `van_oosterom_strackee_arctan`): the formula of A. van Oosterom and J. Strackee (IEEE Trans. Biomed. Eng. 30, 1983). The proof goes through Girard's theorem and a polynomial identity in the Gram entries. Example: the triangle `e₁e₂e₃` subtends `π/2` (`octant_triangle`).
+- **Vertices of a simplex, in every dimension.** For every `d`-simplex, `c_d ρ^(d−1) ≤ σ_min ≤ d² 2^(d−1) √ρ` with `ρ = r/R` (`minSolidAngle_bounds`, problem IV), and both exponents are sharp: neither can be improved, and both orders are attained as `ρ → 0` (`lower_exponent_sharp`, `upper_exponent_sharp`, `lower_order_attained`, `upper_order_attained`; see IV). We found no other formalization of these bounds. On paper, Liu and Joe proved them for `d = 3` (BIT 34, 1994), and Licht ([arXiv:2610.05883](https://arxiv.org/abs/2610.05883)) compares the minimum solid angle with the fullness `V/δ^d` in every dimension.
 
 ## Reproducing
 
@@ -198,7 +210,7 @@ python3 scripts/check_axioms.py    # axioms of every solution theorem
 
 To check one problem: `lake build +mo_76832`, then `python3 scripts/check_axioms.py mo_76832`. `lake build Toolkits` builds the toolkits alone. [The workflow](.github/workflows/build.yml) runs the same steps on `ubuntu-latest` and also fails if any `sorry` appears outside the statements.
 
-**Expected output.** `lake build` warns ``declaration uses `sorry` `` exactly once per statement file (nine times, the body of each `main`) and nowhere else. [`scripts/check_axioms.py`](scripts/check_axioms.py) imports each module, re-checks that the solution has exactly the type of the statement (the guard Left to Solve's checker uses), and runs `#print axioms`. Every one of its 22 targets must report a subset of `[propext, Classical.choice, Quot.sound]`, as Left to Solve's checker did when it accepted the ten files:
+**Expected output.** `lake build` warns ``declaration uses `sorry` `` exactly once per statement file (nine times, the body of each `main`) and nowhere else. [`scripts/check_axioms.py`](scripts/check_axioms.py) imports each module, re-checks that the solution has exactly the type of the statement (the guard Left to Solve's checker uses), and runs `#print axioms`. Every one of its 27 targets must report a subset of `[propext, Classical.choice, Quot.sound]`, as Left to Solve's checker did when it accepted the ten files:
 
 ```
 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -263,7 +275,7 @@ If you use these proofs or toolkits, please cite this repository (also in [CITAT
   title     = {Following the Light: machine-checked proofs of eight ray-tracing and 3D geometry problems},
   year      = {2026},
   month     = dec,
-  version   = {1.0.0},
+  version   = {1.1.0},
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24730791},
   url       = {https://github.com/metavert-io/following-the-light}
