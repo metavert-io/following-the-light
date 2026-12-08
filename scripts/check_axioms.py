@@ -50,6 +50,11 @@ TARGETS = [
     ("Discrepancy", "Discrepancy.schmidt_anchored", None),
     ("Halton", "Halton.halton_discrepancy", None),
     ("Illumination", "Illumination.levi_full", None),
+    ("SolidAngle", "SolidAngle.girard", None),
+    ("SolidAngle", "SolidAngle.van_oosterom_strackee", None),
+    ("SolidAngle", "SolidAngle.Simplex.minSolidAngle_bounds", None),
+    ("SolidAngle", "SolidAngle.Simplex.lower_order_attained", None),
+    ("SolidAngle", "SolidAngle.Simplex.upper_order_attained", None),
 ]
 
 

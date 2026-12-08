@@ -61,5 +61,6 @@ roots = [
   "ConfocalQuadrics",
   "Discrepancy",
   "Halton",
-  "Illumination"
+  "Illumination",
+  "SolidAngle"
 ]
