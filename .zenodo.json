@@ -1,13 +1,13 @@
 {
   "title": "Following the Light: machine-checked proofs of eight ray-tracing and 3D geometry problems",
   "upload_type": "software",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "creators": [
     {
       "name": "Radoff, Jon"
     }
   ],
-  "description": "<p>Lean 4 proofs, accepted by the Lean kernel with only the standard axioms (propext, Classical.choice, Quot.sound), of eight problems about rays, light, projections and sampling that were posed on MathOverflow and listed as open on Left to Solve, merged there on 1 December 2026: the voxels a ray walks through form a minimally 6-connected, lattice-convex 3D digital line; a light inside a polyhedron sees part of four faces and of six edges; the rendering-equation rule for solid angles holds with multiplicity; the minimum solid angle and the aspect ratio of a d-simplex bound each other in every dimension; Snell's law on refined step media does not give the ray equation in the limit; lines tangent to confocal caustics are exactly the solutions of Jacobi's equations; two perpendicular projections of a regular 9-simplex expose the same vertices and edges; and the best rectangle discrepancy of N points in the unit square is of order log N / N. An appendix gives a machine-checked proof of Levi's planar theorem (1955) as the first step of a reduction of the illumination conjecture, which remains open in dimension three and above.</p><p>The record contains the formal statements and proofs, byte-identical to the merged files; reusable Lean toolkits for ray casting, refraction, plane and spherical drawings, confocal quadrics, discrepancy and illumination, and (since version 1.1.0) for solid angles: lunes, Girard's theorem, the Van Oosterom-Strackee formula for the solid angle of a triangle, and sharp bounds for the vertex solid angles of a simplex in every dimension; a Lake project pinned to Lean v4.33.1 and Mathlib v4.33.1 with CI that rebuilds everything and audits the axioms; and a technical write-up of each result with prior work and credit. Since version 1.1.0 it also contains a partial answer to MathOverflow 389307, a question on chord maps of convex bodies that stays open in general: for the cube [−1,1]³ the least number of chord maps in a fixed-point-free composition is five, with Lean proofs that five suffice and that three or fewer do not, and an unrefereed proof on paper that four do not.</p><p>Produced by an AI agent pipeline (Claude Code, with Codex and Gemini as reviewers) under the direction of Jon Radoff.</p>",
+  "description": "<p>Lean 4 proofs, accepted by the Lean kernel with only the standard axioms (propext, Classical.choice, Quot.sound), of eight problems about rays, light, projections and sampling that were posed on MathOverflow and listed as open on Left to Solve, merged there on 1 December 2026: the voxels a ray walks through form a minimally 6-connected, lattice-convex 3D digital line; a light inside a polyhedron sees part of four faces and of six edges; the rendering-equation rule for solid angles holds with multiplicity; the minimum solid angle and the aspect ratio of a d-simplex bound each other in every dimension; Snell's law on refined step media does not give the ray equation in the limit; lines tangent to confocal caustics are exactly the solutions of Jacobi's equations; two perpendicular projections of a regular 9-simplex expose the same vertices and edges; and the best rectangle discrepancy of N points in the unit square is of order log N / N. An appendix gives a machine-checked proof of Levi's planar theorem (1955) as the first step of a reduction of the illumination conjecture, which remains open in dimension three and above.</p><p>The record contains the formal statements and proofs, byte-identical to the merged files; a Lake project pinned to Lean v4.33.1 and Mathlib v4.33.1 with CI that rebuilds everything and audits the axioms; and a technical write-up of each result with prior work and credit. Since version 1.1.0 it also contains a partial answer to MathOverflow 389307, a question on chord maps of convex bodies that stays open in general: for the cube [−1,1]³ the least number of chord maps in a fixed-point-free composition is five, with Lean proofs that five suffice and that three or fewer do not, and an unrefereed proof on paper that four do not. In version 1.2.0 the reusable Lean toolkits built for the proofs (ray casting, refraction, plane and spherical drawings, confocal quadrics, discrepancy, illumination, and solid angles with Girard's theorem and the Van Oosterom-Strackee formula) moved to their own library, lean-ray-tracing (https://github.com/metavert-io/lean-ray-tracing), which the Lake project requires at version 1.0.0; this record no longer contains them.</p><p>Produced by an AI agent pipeline (Claude Code, with Codex and Gemini as reviewers) under the direction of Jon Radoff.</p>",
   "license": "MIT",
   "keywords": [
     "ray tracing",
@@ -23,7 +23,6 @@
     "chord maps",
     "X-ray number",
     "solid angle",
-    "Girard's theorem",
     "formal verification",
     "Lean 4",
     "Mathlib"
@@ -132,6 +131,11 @@
     {
       "identifier": "https://github.com/lefttosolve2/open-math-agents/pull/170462",
       "relation": "isDerivedFrom",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/metavert-io/lean-ray-tracing",
+      "relation": "requires",
       "resource_type": "software"
     }
   ]

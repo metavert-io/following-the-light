@@ -6,7 +6,7 @@
 
 name = "following_the_light"
 keywords = ["math", "geometry", "ray tracing", "lean4", "mathlib"]
-defaultTargets = ["OMAStatements", "OMAReductions", "Proofs", "Toolkits", "PartialResults"]
+defaultTargets = ["OMAStatements", "OMAReductions", "Proofs", "PartialResults"]
 
 # Lean's own defaults, written out. Left to Solve compiles a proof with `lake env lean`, which uses
 # them, and builds its statement and reduction libraries with the same two options.
@@ -18,6 +18,15 @@ relaxedAutoImplicit = true
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.33.1"
+
+# The toolkits, in toolkits/ up to release 1.1.0, are now the library lean-ray-tracing (modules
+# RayTracing.Rays, RayTracing.SolidAngle, ...; `lake build RayTracing` builds all ten). Nothing here
+# imports them: Left to Solve accepts one self-contained file per problem, so the code a proof needs is
+# copied into it.
+[[require]]
+name = "lean_ray_tracing"
+git = "https://github.com/metavert-io/lean-ray-tracing"
+rev = "v1.0.0"
 
 # Formal statements, with the module names the proofs import. Left to Solve's checker copies
 # statements/<id>.lean to OMAStatements/S_<id>.lean (every character other than a letter or a digit
@@ -45,24 +54,6 @@ roots = [
   "mo_309912",
   "mo_332167",
   "wpc_illumination_conjecture_R1_H1"
-]
-
-# Reusable toolkits (each imports Mathlib only). The proofs do not import them: Left to Solve accepts
-# one self-contained file per problem, so the code a proof needs is copied into it.
-[[lean_lib]]
-name = "Toolkits"
-srcDir = "toolkits"
-roots = [
-  "Rays",
-  "RigidMotions",
-  "PlanarGraphs",
-  "SphereGeometry",
-  "Refraction",
-  "ConfocalQuadrics",
-  "Discrepancy",
-  "Halton",
-  "Illumination",
-  "SolidAngle"
 ]
 
 # Partial results: Lean files for problems that stay open (docs/mo-389307.md). Each imports Mathlib only

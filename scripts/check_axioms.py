@@ -37,24 +37,8 @@ TARGETS = [
      "_root_.OMA.R_wpc_illumination_conjecture_R1.H1 → _root_.OMA.R_wpc_illumination_conjecture_R1.H2 → "
      "type_of% @_root_.OMA.S_wpc_illumination_conjecture.main"),
     ("wpc_illumination_conjecture_R1_H1", "OMA.solution", "_root_.OMA.R_wpc_illumination_conjecture_R1.H1"),
-    # Toolkits: one or two headline theorems each.
-    ("Rays", "Rays.four_lit_faces", None),
-    ("Rays", "Rays.mt_hit_iff", None),
-    ("RigidMotions", "RigidMotions.quatMat_surjective", None),
-    ("PlanarGraphs", "PlanarGraphs.not_isPlaneDrawing_K5", None),
-    ("PlanarGraphs", "PlanarGraphs.not_isPlaneDrawing_K33", None),
-    ("SphereGeometry", "SphereGeometry.arrangement_six_pieces", None),
-    ("SphereGeometry", "SphereGeometry.not_isSphereDrawing_K5", None),
-    ("Refraction", "Refraction.not_rayEquationFromSnell", None),
-    ("ConfocalQuadrics", "Sol35017.jacobi_system", None),
-    ("Discrepancy", "Discrepancy.schmidt_anchored", None),
-    ("Halton", "Halton.halton_discrepancy", None),
-    ("Illumination", "Illumination.levi_full", None),
-    ("SolidAngle", "SolidAngle.girard", None),
-    ("SolidAngle", "SolidAngle.van_oosterom_strackee", None),
-    ("SolidAngle", "SolidAngle.Simplex.minSolidAngle_bounds", None),
-    ("SolidAngle", "SolidAngle.Simplex.lower_order_attained", None),
-    ("SolidAngle", "SolidAngle.Simplex.upper_order_attained", None),
+    # The toolkits moved to lean-ray-tracing in release 1.2.0; its own scripts/check_axioms.py checks
+    # their headline theorems.
     # Partial result for mo-389307 (the 3-cube needs five chord maps). No guard: the statement's `main`
     # is not proved, and these files copy its definitions instead of importing it.
     ("CubeTheorem", "CubeChord.honest_dirs5", None),
