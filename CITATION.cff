@@ -3,8 +3,7 @@ message: "If you use these proofs, please cite this repository as below. For the
 type: software
 title: "Following the Light: machine-checked proofs of eight ray-tracing and 3D geometry problems"
 version: 1.2.0
-# TODO(release-day): put the date of the GitHub release of 1.2.0 here (YYYY-MM-DD).
-date-released: TODO(release-day)
+date-released: 2026-12-09
 doi: 10.5281/zenodo.24730791
 license: MIT
 repository-code: "https://github.com/metavert-io/following-the-light"
