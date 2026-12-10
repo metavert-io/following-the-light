@@ -32,7 +32,7 @@ jobs:
           for i in 1 2 3; do lake exe cache get && exit 0; echo "attempt $i failed"; sleep $((i * 30)); done
           exit 1
 
-      - name: Build statements, reduction, proofs and toolkits
+      - name: Build statements, reduction, proofs and the partial result
         run: |
           set -euo pipefail
           lake build 2>&1 | tee build.log
@@ -43,7 +43,7 @@ jobs:
           # Each statement keeps exactly one `sorry`, the body of `main` (that is how a statement is
           # written on Left to Solve). Nothing else may use one.
           if grep -E "declaration uses .sorry." build.log | grep -v "OMAStatements/"; then
-            echo "a proof, the reduction or a toolkit uses sorry"; exit 1
+            echo "a proof, the reduction or the partial result uses sorry"; exit 1
           fi
           echo "ok: the only sorry warnings are the statements' main"
 

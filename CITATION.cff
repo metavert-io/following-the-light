@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use these proofs or the toolkits in this repository, please cite it as below."
+message: "If you use these proofs, please cite this repository as below. For the toolkits, now in lean-ray-tracing, please cite that library."
 type: software
 title: "Following the Light: machine-checked proofs of eight ray-tracing and 3D geometry problems"
-version: 1.1.0
-date-released: 2026-12-08
+version: 1.2.0
+date-released: 2026-12-09
 doi: 10.5281/zenodo.24730791
 license: MIT
 repository-code: "https://github.com/metavert-io/following-the-light"
@@ -16,14 +16,13 @@ abstract: >-
   1 December 2026: voxel traversal lines, light inside a polyhedron, solid angle and surface measure,
   minimum solid angles of simplices, Snell's law on refined step media, confocal caustics, perpendicular
   projections of a simplex, and rectangle discrepancy; with a machine-checked proof of Levi's planar
-  theorem as the first step of the illumination conjecture. Includes reusable Lean toolkits for ray
-  casting, refraction, plane and spherical drawings, confocal quadrics, discrepancy and illumination,
-  and, since version 1.1.0, for solid angles: lunes, Girard's theorem, the Van Oosterom-Strackee formula
-  for the solid angle of a triangle, and sharp bounds for the vertex solid angles of a simplex in every
-  dimension. Version 1.1.0 also adds a partial answer to MathOverflow 389307, which stays open in
-  general: for the cube [-1,1]^3 the least number of chord maps in a fixed-point-free composition is
-  five, with Lean proofs that five suffice and that three or fewer do not, and a proof on paper that
-  four do not.
+  theorem as the first step of the illumination conjecture. Version 1.1.0 added a partial answer to
+  MathOverflow 389307, which stays open in general: for the cube [-1,1]^3 the least number of chord
+  maps in a fixed-point-free composition is five, with Lean proofs that five suffice and that three or
+  fewer do not, and a proof on paper that four do not. In version 1.2.0 the reusable Lean toolkits
+  built for the proofs (ray casting, refraction, plane and spherical drawings, confocal quadrics,
+  discrepancy, illumination and solid angles) moved to their own library, lean-ray-tracing
+  (https://github.com/metavert-io/lean-ray-tracing), which this repository requires at version 1.0.0.
 keywords:
   - ray casting
   - ray tracing
@@ -34,7 +33,6 @@ keywords:
   - quasi-Monte Carlo
   - illumination
   - solid angle
-  - Girard's theorem
   - digital geometry
   - billiards
   - chord maps
@@ -42,3 +40,12 @@ keywords:
   - formal verification
   - Lean 4
   - Mathlib
+references:
+  - type: software
+    title: "lean-ray-tracing: Lean 4 libraries for ray tracing and geometry"
+    authors:
+      - family-names: Radoff
+        given-names: Jon
+    version: 1.0.0
+    year: 2026
+    repository-code: "https://github.com/metavert-io/lean-ray-tracing"

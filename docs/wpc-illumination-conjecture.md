@@ -7,7 +7,7 @@
 | Statement | [`OMAStatements/S_wpc_illumination_conjecture.lean`](../OMAStatements/S_wpc_illumination_conjecture.lean) (50 lines; written by another Left to Solve contributor, Apache-2.0) |
 | Reduction R1 | [`OMAReductions/R_wpc_illumination_conjecture_R1.lean`](../OMAReductions/R_wpc_illumination_conjecture_R1.lean) (258 lines), `OMA.R_wpc_illumination_conjecture_R1.main : H1 → H2 → main` |
 | Step R1.H1 | [`proofs/wpc_illumination_conjecture_R1_H1.lean`](../proofs/wpc_illumination_conjecture_R1_H1.lean) (885 lines), `OMA.solution : OMA.R_wpc_illumination_conjecture_R1.H1` |
-| Toolkit | [Illumination](../toolkits/Illumination.lean) |
+| Toolkit | [Illumination](https://github.com/metavert-io/lean-ray-tracing/blob/v1.0.0/RayTracing/Illumination.lean) in [lean-ray-tracing](https://github.com/metavert-io/lean-ray-tracing) |
 
 ## The conjecture
 

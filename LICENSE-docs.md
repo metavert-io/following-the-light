@@ -7,7 +7,6 @@ The documentation in this repository is licensed under the
 This covers:
 
 - `README.md`;
-- `toolkits/README.md`;
 - everything in `docs/`.
 
 The video in `media/`, including its music, is not covered by this licence: © 2026 Jon Radoff, all rights

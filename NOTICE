@@ -5,6 +5,13 @@ Code and Lean files: Copyright (c) 2026 Metavert LLC, MIT License (LICENSE).
 Documentation: Copyright (c) 2026 Jon Radoff, CC BY 4.0 (LICENSE-docs.md).
 Video (media/), including its music: Copyright (c) 2026 Jon Radoff, all rights reserved.
 
+Toolkits
+--------
+The Lean toolkits that were in toolkits/ up to version 1.1.0 are now the library lean-ray-tracing
+(https://github.com/metavert-io/lean-ray-tracing), Copyright (c) 2026 Metavert LLC, under the MIT
+License apart from the third-party material its own NOTICE lists. Lake fetches it as a dependency
+(lakefile.toml); it is not part of this repository.
+
 Third-party code
 ----------------
 OMAStatements/S_wpc_illumination_conjecture.lean is the Left to Solve statement
